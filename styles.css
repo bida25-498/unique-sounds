@@ -1,0 +1,223 @@
+:root {
+  color-scheme: dark;
+  --brand: #c1121b; /* primary red */
+  --brand-dark: #8b0f13; /* darker red */
+  --bg-dark: #000000; /* black */
+  --text-light: #ffffff; /* white */
+  --muted: #f8f9fa;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, rgba(187, 180, 180, 0.32), rgba(0,0,0,0.72)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80') center/cover fixed;
+  color: #f8f9fa;
+}
+
+.site-header {
+  background: var(--bg-dark);
+}
+
+.hero {
+  min-height: 60vh;
+  background: linear-gradient(135deg, rgba(187, 180, 180, 0.9), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+}
+
+.hero h1,
+.hero p {
+  text-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.hero .btn {
+  min-width: 180px;
+}
+
+.icon-list li {
+  margin-bottom: 0.75rem;
+}
+
+...service-highlight {
+  background: transparent;
+}
+
+.info-card,
+.card {
+  border: none;
+}
+
+.about-hero {
+  min-height: 250px;
+}
+
+.footer {
+  background: var(--bg-dark);
+}
+
+/* Image gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+.gallery-item {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+
+.footer-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.footer-social-link svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+
+.footer-social-link:hover {
+  color: var(--brand);
+}
+
+/* Primary buttons use the brand red */
+.btn-primary {
+  background-color: var(--brand) !important;
+  border-color: var(--brand-dark) !important;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--brand-dark) !important;
+  border-color: var(--brand-dark) !important;
+}
+
+/* Outline buttons on dark backgrounds should remain white */
+.btn-outline-light {
+  color: var(--text-light);
+  border-color: rgba(255,255,255,0.85);
+}
+
+@media (max-width: 575.98px) {
+  .hero {
+    min-height: 48vh;
+    padding: 4rem 0;
+  }
+}
+
+.logo-img {
+  height: 150px;
+  width: auto;
+}
+
+.layout-shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: #0b0b0b;
+  padding: 2rem 1.5rem;
+  color: var(--text-light);
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar .brand {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.sidebar-link {
+  color: rgba(255,255,255,0.85);
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: rgba(181, 178, 178, 0.15);
+  color: var(--text-light);
+}
+
+.content-area {
+  padding: 2rem 2rem 0;
+  background: rgba(17, 17, 17, 0.92);
+  color: #f8f9fa;
+}
+
+.footer {
+  margin-top: 0;
+}
+
+.content-area a.btn-primary {
+  border-radius: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+  .layout-shell {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  .sidebar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0;
+  }
+  .content-area {
+    padding-top: 1rem;
+  }
+}
+
+.navbar-toggler {
+  display: none !important;
+}
+
+.navbar-nav {
+  flex-direction: row !important;
+  margin-left: auto;
+  justify-content: flex-end !important;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
